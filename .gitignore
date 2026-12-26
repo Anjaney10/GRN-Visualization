@@ -172,3 +172,13 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Local API/citation/dataset cache (never commit user caches)
+.grn_cache/
+*.sqlite
+*.sqlite3
+
+# Frontend build dependencies (dist/ IS committed for Streamlit Cloud)
+node_modules/
+!grn_viz/viz/sigma_component/frontend/dist/
+!grn_viz/viz/sigma_component/frontend/dist/**
