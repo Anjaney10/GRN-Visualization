@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[app,dev]"
+
+      - name: Syntax check Python modules
+        run: |
+          python -m py_compile app.py grn_visualization.py scripts/benchmark.py
+          python -m compileall -q grn_viz tests
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Smoke-import Streamlit app module
+        run: python -c "import app; assert callable(app.main)"
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Sigma.js Vite production build
+        working-directory: grn_viz/viz/sigma_component/frontend
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -f dist/index.html

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GRN Sigma.js WebGL Graph</title>
+    <script type="module" crossorigin src="./assets/index-DI3difEf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BSsR2kt3.css">
+  </head>
+  <body>
+    <div id="grn-root">
+      <div id="grn-toolbar">
+        <input
+          id="grn-search"
+          type="text"
+          placeholder="Find gene in graph..."
+          autocomplete="off"
+        />
+        <div class="toolbar-actions">
+          <button id="btn-fa2" type="button" title="Toggle ForceAtlas2 physics layout">
+            ForceAtlas2
+          </button>
+          <button id="btn-zoom-in" type="button" title="Zoom in">+</button>
+          <button id="btn-zoom-out" type="button" title="Zoom out">&minus;</button>
+          <button id="btn-fit" type="button" title="Reset view">Fit</button>
+          <button id="btn-clear" type="button" title="Clear selection">Clear</button>
+        </div>
+      </div>
+
+      <div id="sigma-container"></div>
+
+      <div id="grn-tooltip" hidden></div>
+
+      <div id="grn-legend">
+        <span class="legend-title">Edges:</span>
+        <span class="legend-item"><i id="leg-act" class="swatch line"></i>Activation (arrow)</span>
+        <span class="legend-item"><i id="leg-inh" class="swatch line bar"></i>Inhibition (T-bar)</span>
+        <span class="legend-item"><i id="leg-unk" class="swatch line unk"></i>Unknown (0)</span>
+        <span class="legend-item"><i id="leg-conf" class="swatch line conf"></i>Conflict (+ &amp; - split)</span>
+        <span class="legend-sep">|</span>
+        <span class="legend-hint">Click any edge to inspect evidence &amp; DOIs</span>
+      </div>
+
+      <div id="grn-status"></div>
+    </div>
+  </body>
+</html>

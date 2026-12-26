@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grn-visualization"
+version = "0.2.0"
+description = "Interactive, evidence-backed Gene Regulatory Network (GRN) exploration and visualization toolkit."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "networkx>=3.2",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+app = [
+    "streamlit>=1.36",
+    "pandas>=2.0",
+    "pyvis>=0.3.2",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["grn_viz*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
